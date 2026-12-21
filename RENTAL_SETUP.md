@@ -27,8 +27,9 @@ For a production launch, add a backend for payment webhooks and screening invita
 
 ## Lease application logins (save & finish later)
 
-`lease-application.html` always auto-saves progress in the applicant's own browser (never the SSN last 4 or driver license number). Logins for finishing on any device turn on automatically once `rental-config.js` has the Supabase URL and anon key:
+`lease-application.html` always auto-saves progress in the applicant's own browser (never the SSN last 4 or driver license number). Logins for finishing on any device are **live**: the page's own CONFIG points at Supabase project `hhcknihjsfwbhtpxjcux` ("keremgorgulu@gmail.com's Project", Free plan) with its publishable key, kept out of `rental-config.js` so the rentals marketplace stays off. Setup that was done:
 
 1. In the Supabase SQL Editor run `supabase/lease_application_drafts.sql` (one draft per applicant, row-level security, deleted on submit).
 2. Authentication → Sign In / Providers → Email: keep email/password enabled and turn **Confirm email off** (applicants sign in with email + password; no emails are sent, so Supabase's built-in email limits don't apply).
-3. Password resets are handled by phone/email with KG Realty (Authentication → Users → reset) until a custom SMTP provider is configured.
+3. Free-plan projects pause after a week of low activity; the page pings `keep_alive()` on every visit. Upgrading the project to Pro removes pausing entirely.
+4. Password resets are handled by phone/email with KG Realty (Authentication → Users → reset) until a custom SMTP provider is configured.

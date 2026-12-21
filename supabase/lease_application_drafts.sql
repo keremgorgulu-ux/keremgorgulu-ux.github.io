@@ -23,3 +23,11 @@ create policy "applicant deletes own draft" on public.lease_application_drafts
 
 revoke all on public.lease_application_drafts from anon, authenticated;
 grant select, insert, update, delete on public.lease_application_drafts to authenticated;
+
+-- Keep-awake ping: Supabase pauses Free-plan projects after a week with little
+-- database activity. The lease application page and a GitHub Action call this
+-- harmless function so applicant logins stay available. Reads no data.
+create or replace function public.keep_alive() returns timestamptz
+  language sql stable security invoker set search_path = '' as $$ select now() $$;
+revoke all on function public.keep_alive() from public;
+grant execute on function public.keep_alive() to anon, authenticated;

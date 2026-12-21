@@ -532,11 +532,11 @@ const CONFIG = {
   BROKER_ADDRESS: "860 F Avenue, Ste 100, Plano, TX 75074",
   BROKER_PHONE: "(469) 338-8141",
 
-  // Applicant logins (save & finish later on any device). Leave "" to use the
-  // values in rental-config.js. Needs the lease_application_drafts table from
-  // supabase/lease_application_drafts.sql.
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  // Applicant logins (save & finish later on any device) — Supabase project
+  // "keremgorgulu@gmail.com's Project". Uses supabase/lease_application_drafts.sql.
+  // Kept here (not in rental-config.js) so the rentals marketplace stays off.
+  SUPABASE_URL: "https://hhcknihjsfwbhtpxjcux.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_IWqrBJBCQGy4zM4WWOfNWg_TMGHz6vH", // public browser key — safe here (RLS protects data)
 };
 /* ===================================================================== */
 
@@ -1011,6 +1011,7 @@ async function initSaveResume(){
     try {
       const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
       db = createClient(SB_URL, SB_KEY);
+      db.rpc('keep_alive').then(() => {}, () => {}); // keeps the free project awake; reads no data
       const { data } = await db.auth.getSession();
       user = data && data.session ? data.session.user : null;
     } catch(e){ db = null; user = null; }
