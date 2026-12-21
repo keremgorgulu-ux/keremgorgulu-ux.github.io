@@ -117,6 +117,30 @@
   .done ol{text-align:left;max-width:560px;margin:16px auto;}
 
   .hp{position:absolute;left:-9999px;}
+  [hidden]{display:none !important;}
+
+  /* save & resume */
+  .savebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fbf6ef;border:1px solid var(--border);border-radius:10px;padding:9px 14px;font-size:.85rem;color:var(--muted);margin-bottom:16px;}
+  .savebar .acts{display:flex;gap:14px;flex-wrap:wrap;}
+  .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
+  .linkbtn:hover{color:var(--gold-dark);}
+  .resume{background:#fff;border:2px solid var(--gold-light);border-radius:12px;padding:16px 18px;margin-bottom:16px;}
+  .resume strong{color:var(--navy);}
+  .resume .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+  .nav .right{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+  @media(max-width:600px){.nav{flex-wrap:wrap;} .nav .right{width:100%;} .nav .right .btn{flex:1;}}
+  dialog.auth{border:0;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 32px);box-shadow:0 30px 70px -20px rgba(36,26,20,.5);}
+  dialog.auth::backdrop{background:rgba(36,26,20,.55);}
+  dialog.auth form{padding:24px 24px 18px;display:flex;flex-direction:column;gap:12px;}
+  dialog.auth h3{margin:0;font-family:'Fraunces',Georgia,serif;font-size:1.35rem;color:var(--navy);border:0;padding:0;}
+  dialog.auth .lead{margin:0;font-size:.88rem;color:var(--muted);}
+  .authtabs{display:flex;background:#f3ece2;border-radius:999px;padding:4px;}
+  .authtabs button{flex:1;border:0;background:none;padding:8px 10px;border-radius:999px;font:inherit;font-weight:700;font-size:.88rem;color:var(--muted);cursor:pointer;}
+  .authtabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(36,26,20,.12);}
+  dialog.auth input[type=password]{font:inherit;font-weight:400;font-size:.95rem;padding:9px 11px;border:1px solid #cdd3dc;border-radius:8px;width:100%;}
+  .auth-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px;}
+  dialog.auth .fine{font-size:.78rem;color:var(--muted);margin:4px 0 0;}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:.9rem;max-width:min(560px,calc(100% - 32px));box-shadow:0 14px 34px -12px rgba(0,0,0,.4);z-index:50;display:none;}
 
   footer.site{background:var(--navy);color:rgba(255,255,255,.65);padding:24px 0;font-size:.85rem;}
   footer.site a{color:rgba(255,255,255,.85);}
@@ -145,6 +169,19 @@
 <div class="card">
 
   <div class="admin" id="adminBox"></div>
+
+  <div class="resume" id="resumeBox" hidden>
+    <div id="resumeText"></div>
+    <div class="acts">
+      <button type="button" class="btn btn-gold" id="resumeGo">Continue where I left off</button>
+      <button type="button" class="btn btn-ghost" id="resumeNew">Start over</button>
+    </div>
+  </div>
+
+  <div class="savebar" id="saveBar">
+    <span id="saveStatus">Your progress saves automatically on this device.</span>
+    <span class="acts" id="saveActs"></span>
+  </div>
 
   <form id="appForm" novalidate>
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
@@ -414,8 +451,11 @@
 
     <div class="nav" id="navBar">
       <button type="button" class="btn btn-ghost" id="backBtn">&larr; Back</button>
-      <button type="button" class="btn btn-primary" id="nextBtn">Continue &rarr;</button>
-      <button type="submit" class="btn btn-gold" id="submitBtn" style="display:none">Sign &amp; Submit Application</button>
+      <div class="right">
+        <button type="button" class="btn btn-ghost" id="saveLaterBtn">Save &amp; finish later</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Continue &rarr;</button>
+        <button type="submit" class="btn btn-gold" id="submitBtn" style="display:none">Sign &amp; Submit Application</button>
+      </div>
     </div>
   </form>
 
@@ -436,6 +476,27 @@
 </div>
 </main>
 
+<dialog class="auth" id="authDialog" aria-labelledby="authTitle">
+  <form id="authForm" novalidate>
+    <h3 id="authTitle">Save your application</h3>
+    <p class="lead" id="authLead">Create a login so you can come back and finish on any device. For your security, the last 4 of your SSN is never saved — you'll re-enter it when you finish.</p>
+    <div class="authtabs" role="tablist">
+      <button type="button" data-mode="signup" class="active" role="tab">Create login</button>
+      <button type="button" data-mode="signin" role="tab">I have a login</button>
+    </div>
+    <label class="f"><span>Email</span><input type="email" id="authEmail" autocomplete="email" required></label>
+    <label class="f"><span id="authPassLabel">Create a password <small>(8+ characters)</small></span><input type="password" id="authPass" autocomplete="new-password" minlength="8" required></label>
+    <label class="f" id="authPass2Wrap"><span>Confirm password</span><input type="password" id="authPass2" autocomplete="new-password"></label>
+    <div class="err" id="authErr"></div>
+    <div class="auth-actions">
+      <button type="button" class="btn btn-ghost" id="authCancel">Cancel</button>
+      <button type="submit" class="btn btn-gold" id="authSubmit">Create login &amp; save</button>
+    </div>
+    <p class="fine">Forgot your password? Call or text <a href="tel:4693388141">(469) 338-8141</a> or email <a href="mailto:kgrealtytx@gmail.com">kgrealtytx@gmail.com</a> and we'll reset it.</p>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <footer class="site">
   <div class="wrap">
     <div>&copy; <span id="year"></span> KG Realty / REB365 · Equal Housing Opportunity</div>
@@ -443,6 +504,9 @@
   </div>
 </footer>
 
+<!-- Shared Supabase settings (same project as the rentals marketplace). Optional:
+     without them, progress still auto-saves on the applicant's own device. -->
+<script src="rental-config.js"></script>
 <script>
 /* =====================================================================
    SETUP — edit these values, then upload this file to your website.
@@ -467,6 +531,12 @@ const CONFIG = {
   BROKER_NAME: "Kerem Gorgulu, REB365",
   BROKER_ADDRESS: "860 F Avenue, Ste 100, Plano, TX 75074",
   BROKER_PHONE: "(469) 338-8141",
+
+  // Applicant logins (save & finish later on any device). Leave "" to use the
+  // values in rental-config.js. Needs the lease_application_drafts table from
+  // supabase/lease_application_drafts.sql.
+  SUPABASE_URL: "",
+  SUPABASE_ANON_KEY: "",
 };
 /* ===================================================================== */
 
@@ -589,8 +659,20 @@ function validStep(i){
   }
   return true;
 }
-$('#nextBtn').addEventListener('click', () => { if (validStep(cur)) { cur++; render(); } });
-$('#backBtn').addEventListener('click', () => { if (cur > 0) { cur--; render(); } });
+// Before submitting, check every step (a restored draft may have gaps in earlier steps).
+function validateAll(){
+  for (let i = 0; i < steps.length; i++){
+    const bad = Array.from(steps[i].querySelectorAll('input,select,textarea')).filter(f => !f.disabled).find(f => !f.checkValidity());
+    if (bad){
+      if (i !== cur){ cur = i; render(); }
+      setTimeout(() => { bad.reportValidity(); bad.focus(); }, i !== cur ? 350 : 0);
+      return false;
+    }
+  }
+  return true;
+}
+$('#nextBtn').addEventListener('click', () => { if (validStep(cur)) { cur++; render(); saveNow(); } });
+$('#backBtn').addEventListener('click', () => { if (cur > 0) { cur--; render(); saveNow(); } });
 
 /* ---------- summary (ordered like the TXR-2003 for quick zipForm entry) ---------- */
 function labelFor(el){
@@ -632,7 +714,7 @@ function showErr(msg){ const e = $('#submitErr'); e.innerHTML = msg; e.style.dis
 $('#appForm').addEventListener('submit', async ev => {
   ev.preventDefault();
   $('#sigErr').style.display = 'none'; $('#submitErr').style.display = 'none';
-  if (!validStep(cur)) return;
+  if (!validateAll()) return;
   const norm = s => s.trim().toLowerCase().replace(/\s+/g,' ');
   if (norm($('#sigName').value) !== norm($('[name=applicant_name]').value)) {
     $('#sigErr').style.display = 'block'; $('#sigName').focus(); return;
@@ -681,6 +763,12 @@ $('#appForm').addEventListener('submit', async ev => {
 });
 
 function finish(){
+  // Submitted: drop the saved draft from this device and from the applicant's account.
+  finished = true;
+  clearTimeout(saveTimer);
+  clearLocal();
+  deleteCloud();
+  $('#saveBar').hidden = true; $('#resumeBox').hidden = true;
   $('#appForm').style.display = 'none';
   $('#doneBox').style.display = 'block';
   if ((document.querySelector('[name=documents_status]:checked')||{}).value === 'Uploaded all documents')
@@ -696,7 +784,248 @@ $('#printBtn').addEventListener('click', () => {
   w.document.close(); w.focus(); w.print();
 });
 
+/* =====================================================================
+   SAVE & FINISH LATER
+   - Always: progress auto-saves in this browser (localStorage), except
+     SSN last 4 and the driver license number.
+   - With Supabase configured: applicants can create an email + password
+     login; progress then also saves to their account (everything except
+     SSN last 4) so they can continue on any device. Row-level security
+     lets each applicant read only their own draft.
+   - On submit, both saved copies are deleted.
+   ===================================================================== */
+const RCFG = window.KG_RENTALS || {};
+const SB_URL = CONFIG.SUPABASE_URL || RCFG.supabaseUrl || '';
+const SB_KEY = CONFIG.SUPABASE_ANON_KEY || RCFG.supabaseAnonKey || '';
+const LOCAL_KEY = 'kg_lease_application_draft_v1';
+const NEVER_SAVE = new Set(['botcheck', 'signature_name', 'esign_consent', 'ssn_last4']);
+const NOT_ON_DEVICE = new Set(['dl_number']);
+let db = null, user = null, finished = false, saveTimer = null, dirty = false;
+
+function toast(msg, ms){
+  const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', ms || 5000);
+}
+const clock = d => new Date(d).toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+const when = d => new Date(d).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+
+function collect(){
+  const data = {};
+  $$('#appForm [name]').forEach(el => {
+    const n = el.name;
+    if (NEVER_SAVE.has(n)) return;
+    if (el.type === 'radio'){ if (el.checked) data[n] = el.value; }
+    else if (el.type === 'checkbox'){
+      const group = $$('#appForm input[name="' + n + '"]');
+      if (group.length > 1){ if (!(n in data)){ const v = group.filter(x => x.checked).map(x => x.value); if (v.length) data[n] = v; } }
+      else if (el.checked) data[n] = true;
+    }
+    else if (el.value.trim() !== '') data[n] = el.value;
+  });
+  return data;
+}
+function restore(data){
+  Object.keys(data || {}).forEach(n => {
+    if (NEVER_SAVE.has(n)) return;
+    const v = data[n];
+    $$('#appForm [name="' + n + '"]').forEach(el => {
+      if (el.type === 'radio') el.checked = (el.value === v);
+      else if (el.type === 'checkbox') el.checked = Array.isArray(v) ? v.includes(el.value) : !!v;
+      else el.value = v;
+    });
+  });
+  refreshConditions();
+}
+const answered = d => Object.keys(d || {}).length;
+
+/* ---- this device ---- */
+function saveLocal(){
+  try {
+    const d = collect(); NOT_ON_DEVICE.forEach(k => delete d[k]);
+    if (!answered(d)) return false;
+    localStorage.setItem(LOCAL_KEY, JSON.stringify({v:1, step:cur, savedAt:Date.now(), data:d}));
+    return true;
+  } catch(e){ return false; }
+}
+function readLocal(){ try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null'); } catch(e){ return null; } }
+function clearLocal(){ try { localStorage.removeItem(LOCAL_KEY); } catch(e){} }
+
+/* ---- applicant account (Supabase) ---- */
+async function saveCloud(){
+  if (!db || !user || finished) return false;
+  const { error } = await db.from('lease_application_drafts').upsert(
+    { user_id: user.id, data: collect(), step: cur, updated_at: new Date().toISOString() });
+  return !error;
+}
+async function loadCloud(){
+  if (!db || !user) return null;
+  const { data, error } = await db.from('lease_application_drafts').select('data,step,updated_at').eq('user_id', user.id).maybeSingle();
+  return error ? null : data;
+}
+async function deleteCloud(){ if (db && user) { try { await db.from('lease_application_drafts').delete().eq('user_id', user.id); } catch(e){} } }
+
+/* ---- autosave ---- */
+async function saveNow(){
+  if (finished) return;
+  const local = saveLocal();
+  if (user){
+    const ok = await saveCloud();
+    setStatus(ok ? 'Saved to your account · ' + clock(Date.now()) : 'Saved on this device · couldn\'t reach your account, will retry');
+  } else if (local) {
+    setStatus('Saved on this device · ' + clock(Date.now()));
+  }
+}
+function scheduleSave(){ if (finished) return; dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 900); }
+$('#appForm').addEventListener('input', scheduleSave);
+$('#appForm').addEventListener('change', scheduleSave);
+window.addEventListener('pagehide', () => { if (!finished && dirty) saveLocal(); });
+
+/* ---- save bar ---- */
+function setStatus(text){
+  if (text) $('#saveStatus').textContent = text;
+  const acts = $('#saveActs');
+  if (!db){ acts.innerHTML = ''; return; }
+  if (user){
+    acts.innerHTML = '<span>Signed in as <strong>' + user.email.replace(/[<>&]/g,'') + '</strong></span><button type="button" class="linkbtn" id="signOutBtn">Sign out</button>';
+    $('#signOutBtn').onclick = signOut;
+  } else {
+    acts.innerHTML = '<button type="button" class="linkbtn" id="createBtn">Create a login to finish later</button><button type="button" class="linkbtn" id="signInBtn">Sign in</button>';
+    $('#createBtn').onclick = () => openAuth('signup');
+    $('#signInBtn').onclick = () => openAuth('signin');
+  }
+}
+
+/* ---- resume banner ---- */
+function offerResume(draft, fromAccount){
+  const step = Math.min(draft.step || 0, steps.length - 1);
+  const saved = fromAccount ? draft.updated_at : draft.savedAt;
+  $('#resumeText').innerHTML = '<strong>Welcome back!</strong> You have an unfinished application saved ' +
+    (fromAccount ? 'to your login' : 'on this device') + ' (step ' + (step + 1) + ' of ' + steps.length + ', last saved ' + when(saved) + ').' +
+    (fromAccount ? '' : ' Your driver license number and SSN last 4 aren\'t stored on this device — you\'ll re-enter them.');
+  $('#resumeBox').hidden = false;
+  $('#resumeGo').onclick = () => {
+    restore(draft.data); cur = step; render(); $('#resumeBox').hidden = true;
+    setStatus(fromAccount ? 'Restored from your account' : 'Restored from this device');
+    toast('Picked up where you left off — step ' + (step + 1) + '.');
+  };
+  $('#resumeNew').onclick = async () => {
+    clearLocal(); if (fromAccount) await deleteCloud();
+    $('#resumeBox').hidden = true; toast('Starting a new application.');
+  };
+}
+
+/* ---- login dialog ---- */
+let authMode = 'signup';
+function setAuthMode(m){
+  authMode = m;
+  $$('.authtabs button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  const up = m === 'signup';
+  $('#authTitle').textContent = up ? 'Save your application' : 'Sign in to continue';
+  $('#authLead').textContent = up
+    ? 'Create a login so you can come back and finish on any device. For your security, the last 4 of your SSN is never saved — you\'ll re-enter it when you finish.'
+    : 'Sign in with the email and password you created to pick up where you left off.';
+  $('#authPassLabel').innerHTML = up ? 'Create a password <small>(8+ characters)</small>' : 'Password';
+  $('#authPass').autocomplete = up ? 'new-password' : 'current-password';
+  $('#authPass2Wrap').hidden = !up;
+  $('#authSubmit').textContent = up ? 'Create login & save' : 'Sign in';
+  $('#authErr').style.display = 'none';
+}
+function openAuth(m){
+  setAuthMode(m);
+  const em = $('[name=applicant_email]').value.trim();
+  if (em && !$('#authEmail').value) $('#authEmail').value = em;
+  $('#authPass').value = ''; $('#authPass2').value = '';
+  $('#authDialog').showModal();
+  ($('#authEmail').value ? $('#authPass') : $('#authEmail')).focus();
+}
+$$('.authtabs button').forEach(b => b.onclick = () => setAuthMode(b.dataset.mode));
+$('#authCancel').onclick = () => $('#authDialog').close();
+function authErr(msg){ const e = $('#authErr'); e.textContent = msg; e.style.display = 'block'; }
+$('#authForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const email = $('#authEmail').value.trim(), pass = $('#authPass').value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return authErr('Enter a valid email address.');
+  if (pass.length < 8) return authErr('Your password needs at least 8 characters.');
+  if (authMode === 'signup' && pass !== $('#authPass2').value) return authErr('The two passwords don\'t match.');
+  const btn = $('#authSubmit'); btn.disabled = true;
+  try {
+    if (authMode === 'signup'){
+      const { data, error } = await db.auth.signUp({ email, password: pass, options: { emailRedirectTo: location.origin + location.pathname } });
+      if (error) throw error;
+      if (!data.session){ authErr('Check your email to confirm your login, then come back and choose "I have a login".'); saveLocal(); return; }
+      user = data.user;
+      if (!$('[name=applicant_email]').value.trim()) $('[name=applicant_email]').value = email;
+      await saveNow();
+      $('#authDialog').close();
+      toast('Login created and progress saved. Come back to this page any time and sign in to continue.', 7000);
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({ email, password: pass });
+      if (error) throw error;
+      user = data.user;
+      $('#authDialog').close();
+      await afterSignIn(true);
+    }
+  } catch(e){
+    const m = String(e.message || e);
+    authErr(/already registered|already exists/i.test(m) ? 'There\'s already a login for this email — choose "I have a login" to sign in.'
+      : /invalid login/i.test(m) ? 'That email and password don\'t match. Try again, or contact us to reset it.'
+      : m);
+  } finally { btn.disabled = false; setStatus(); }
+});
+
+// After sign-in: keep whichever copy (account vs. what's on screen) has more answers.
+async function afterSignIn(announce){
+  setStatus('Signed in');
+  const cloud = await loadCloud();
+  const here = collect();
+  if (cloud && answered(cloud.data) && answered(cloud.data) >= answered(here)){
+    $('#resumeBox').hidden = true;
+    restore(cloud.data); cur = Math.min(cloud.step || 0, steps.length - 1); render();
+    setStatus('Restored from your account · last saved ' + when(cloud.updated_at));
+    if (announce) toast('Welcome back — picked up at step ' + (cur + 1) + '. Re-enter your SSN last 4 before you submit.', 7000);
+  } else if (answered(here)) {
+    await saveNow();
+    if (announce) toast('Signed in — your progress is saved to your account.');
+  } else if (announce) {
+    toast('Signed in. Your progress will save to your account as you go.');
+  }
+}
+async function signOut(){
+  if (db) await db.auth.signOut();
+  clearLocal(); // don't leave applicant data behind on a shared computer
+  location.reload();
+}
+
+/* ---- "Save & finish later" button ---- */
+$('#saveLaterBtn').addEventListener('click', async () => {
+  await saveNow();
+  if (db && !user) return openAuth('signup');
+  toast(user
+    ? 'Saved to your account. Come back to this page any time and sign in to finish.'
+    : 'Saved on this device. Reopen this page in this same browser to finish.', 7000);
+});
+
+/* ---- start-up ---- */
+async function initSaveResume(){
+  if (SB_URL && SB_KEY){
+    try {
+      const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+      db = createClient(SB_URL, SB_KEY);
+      const { data } = await db.auth.getSession();
+      user = data && data.session ? data.session.user : null;
+    } catch(e){ db = null; user = null; }
+  }
+  setStatus(db ? 'Your progress saves automatically on this device. Create a login to finish on any device.' : null);
+  if (user){
+    const cloud = await loadCloud();
+    if (cloud && answered(cloud.data)) return offerResume(cloud, true);
+  }
+  const local = readLocal();
+  if (local && answered(local.data)) offerResume(local, false);
+}
+
 render();
+initSaveResume();
 </script>
 </body>
 </html>

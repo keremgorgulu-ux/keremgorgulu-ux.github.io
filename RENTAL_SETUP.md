@@ -24,3 +24,11 @@ A new listing starts as `pending`. A staff member reviews ownership/authorizatio
 The account dashboard supports a listing application and a conversation tied to that application. It does not yet include uploaded photos, identity verification, lease signing, maintenance requests, financial statements, automated listing-fee checkout, credit scores, background checks or rent collection. Photo entries currently accept an HTTPS image URL. Keep the existing property management page's full-service portals marked “coming soon” until a management provider is live.
 
 For a production launch, add a backend for payment webhooks and screening invitations, email notifications, moderation, spam controls, audit logs, consent records, and a privacy/retention policy. Review accessibility and the hosting provider's terms for storing applicant data.
+
+## Lease application logins (save & finish later)
+
+`lease-application.html` always auto-saves progress in the applicant's own browser (never the SSN last 4 or driver license number). Logins for finishing on any device turn on automatically once `rental-config.js` has the Supabase URL and anon key:
+
+1. In the Supabase SQL Editor run `supabase/lease_application_drafts.sql` (one draft per applicant, row-level security, deleted on submit).
+2. Authentication → Sign In / Providers → Email: keep email/password enabled and turn **Confirm email off** (applicants sign in with email + password; no emails are sent, so Supabase's built-in email limits don't apply).
+3. Password resets are handled by phone/email with KG Realty (Authentication → Users → reset) until a custom SMTP provider is configured.
