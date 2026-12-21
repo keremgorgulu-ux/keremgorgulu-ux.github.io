@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental Application | KG Realty — Plano &amp; North Texas Property Management</title>
+<meta name="description" content="Apply to lease a KG Realty / REB365 managed home. Complete the residential lease application online, upload your documents, and sign electronically.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kgrealty.it.com/lease-application.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241A14'/%3E%3Cpath d='M12 31 32 14l20 17v21H12z' fill='%23C1502E'/%3E%3Cpath d='M25 52V35h14v17' fill='%23F3D8A6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#241A14; --navy-dark:#3A2C22; --gold:#C1502E; --gold-dark:#9E3E22; --gold-light:#E3A857;
+    --bg:#FBF3E7; --card:#fff; --text:#1f2937; --muted:#5b6472; --border:#dfe3e9;
+    --error:#b42318; --ok:#1e7a46;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
+  a{color:var(--navy);}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px;}
+
+  header.site{background:var(--navy);color:#fff;padding:14px 0;}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;text-decoration:none;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);}
+  .back-link{color:rgba(255,255,255,.72);text-decoration:none;font-size:.9rem;}
+  .back-link:hover{color:#fff;}
+
+  .hero{background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:#fff;padding:38px 0 64px;}
+  .hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:2.1rem;margin:0 0 8px;}
+  .step h2,.done h2{font-family:'Fraunces',Georgia,serif;font-weight:600;}
+  .hero p{color:rgba(255,255,255,.78);max-width:640px;margin:0;}
+  .pill{display:inline-block;border:1px solid var(--gold-light);color:var(--gold-light);background:rgba(227,168,87,.14);font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px;}
+
+  main{margin-top:-40px;padding-bottom:60px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px 28px;box-shadow:0 14px 34px -18px rgba(36,26,20,.28);}
+  @media(max-width:600px){.card{padding:20px 16px;}}
+
+  .admin{background:#fff3f3;border:2px dashed #e08b8b;color:#7a2222;border-radius:10px;padding:12px 16px;font-size:.85rem;margin-bottom:16px;display:none;}
+  .admin code{background:#fde3e3;padding:1px 5px;border-radius:4px;}
+
+  /* progress */
+  .progress{display:flex;gap:4px;margin-bottom:6px;}
+  .progress span{flex:1;height:6px;border-radius:3px;background:#e6e9ee;}
+  .progress span.done{background:var(--gold-light);}
+  .progress span.current{background:var(--navy);}
+  .step-meta{font-size:.82rem;color:var(--muted);margin-bottom:18px;}
+
+  .step{display:none;}
+  .step.active{display:block;}
+  .step h2{margin:0 0 4px;font-size:1.3rem;color:var(--navy);}
+  .step .lead{margin:0 0 18px;color:var(--muted);font-size:.93rem;}
+  h3{font-size:1rem;color:var(--navy);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 14px;}
+  .c1{grid-column:span 1;} .c2{grid-column:span 2;} .c3{grid-column:span 3;} .c4{grid-column:span 4;} .c6{grid-column:span 6;}
+  @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);} .c1,.c2{grid-column:span 1;} .c3,.c4,.c6{grid-column:span 2;}}
+
+  label.f{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:600;color:#344054;}
+  label.f .req::after{content:" *";color:var(--error);}
+  label.f small{font-weight:400;color:var(--muted);}
+  input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{
+    font:inherit;font-weight:400;font-size:.95rem;padding:9px 11px;border:1px solid #cdd3dc;border-radius:8px;background:#fff;color:var(--text);width:100%;
+  }
+  textarea{min-height:78px;resize:vertical;}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(193,80,46,.35);border-color:var(--gold);}
+  input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:var(--error);}
+
+  fieldset.yn{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  fieldset.yn legend{font-size:.84rem;font-weight:600;color:#344054;padding:0;margin-bottom:4px;}
+  .opts{display:flex;gap:16px;flex-wrap:wrap;}
+  .opts label{display:flex;align-items:center;gap:6px;font-size:.93rem;font-weight:400;cursor:pointer;}
+  input[type=radio],input[type=checkbox]{width:18px;height:18px;accent-color:var(--navy);}
+
+  .qrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eef0f3;}
+  .qrow:last-child{border-bottom:0;}
+  .qrow .q{font-size:.93rem;}
+  @media(max-width:600px){.qrow{grid-template-columns:1fr;}}
+
+  .rowcard{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;background:#fbfcfd;}
+  .rowcard .rt{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;}
+
+  .note{background:#eef5ff;border:1px solid #bcd6f5;color:#1b3c66;border-radius:10px;padding:12px 14px;font-size:.88rem;margin:14px 0;}
+  .note.warn{background:#fff7e8;border-color:#efd9a6;color:#6b5420;}
+  .legal{background:#f8f9fb;border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:.86rem;color:#344054;max-height:340px;overflow:auto;}
+  .legal p{margin:0 0 10px;} .legal ol{margin:0 0 10px;padding-left:20px;} .legal li{margin-bottom:4px;}
+
+  .checklist{list-style:none;padding:0;margin:10px 0;}
+  .checklist li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid #eef0f3;font-size:.93rem;}
+  .checklist li::before{content:"";position:absolute;left:4px;top:11px;width:14px;height:14px;border:2px solid var(--gold);border-radius:4px;}
+  .checklist li em{color:var(--muted);font-style:normal;font-size:.85rem;}
+
+  .upload-box{text-align:center;border:2px dashed var(--gold);border-radius:12px;padding:22px 16px;background:#fff8f2;margin:16px 0;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:1rem;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{background:var(--navy-dark);}
+  .btn-gold{background:var(--gold);color:#fff;}
+  .btn-gold:hover{background:var(--gold-dark);color:#fff;}
+  .btn-ghost{background:transparent;color:var(--navy);border:1px solid #cdd3dc;}
+  .btn:disabled{opacity:.6;cursor:wait;}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--border);}
+
+  .sigbox{border:1px solid var(--border);border-radius:12px;padding:16px;background:#fff;}
+  .sig-preview{font-family:"Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-size:2rem;color:var(--navy);min-height:52px;border-bottom:2px solid var(--navy);margin:10px 0 6px;padding:0 4px;}
+  .err{color:var(--error);font-size:.88rem;margin-top:10px;display:none;}
+
+  details.review{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px;background:#fbfcfd;}
+  details.review summary{cursor:pointer;font-weight:700;color:var(--navy);}
+  details.review pre{white-space:pre-wrap;font-family:inherit;font-size:.85rem;margin:10px 0 0;max-height:320px;overflow:auto;}
+
+  .done{display:none;text-align:center;padding:20px 0;}
+  .done .check{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .done ol{text-align:left;max-width:560px;margin:16px auto;}
+
+  .hp{position:absolute;left:-9999px;}
+
+  footer.site{background:var(--navy);color:rgba(255,255,255,.65);padding:24px 0;font-size:.85rem;}
+  footer.site a{color:rgba(255,255,255,.85);}
+  footer.site .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span> KG Realty <span style="font-weight:400;color:rgba(255,255,255,.7)">· REB365</span></a>
+    <a class="back-link" href="property-management.html#tenant-portal">&larr; Back to Tenant Portal</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="pill">Tenant Portal</span>
+    <h1>Residential Lease Application</h1>
+    <p>Complete your application online, upload your documents, and sign electronically — about 15 minutes. Each occupant or co-applicant 18 or older must submit a separate application.</p>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+<div class="card">
+
+  <div class="admin" id="adminBox"></div>
+
+  <form id="appForm" novalidate>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <div class="progress" id="progress"></div>
+    <div class="step-meta" id="stepMeta"></div>
+
+    <!-- STEP 1 -->
+    <section class="step" data-title="Property & Lease Terms">
+      <h2>Property &amp; lease terms</h2>
+      <p class="lead">Tell us which home you're applying for. If you don't know the rent or deposit yet, leave those blank.</p>
+      <div class="grid">
+        <label class="f c6"><span class="req">Property address</span><input type="text" name="property_address" required placeholder="Street, city, state, ZIP"></label>
+        <label class="f c2"><span class="req">Anticipated move-in date</span><input type="date" name="move_in_date" required></label>
+        <label class="f c2"><span>Monthly rent ($)</span><input type="number" name="monthly_rent" min="0" step="0.01"></label>
+        <label class="f c2"><span>Security deposit ($)</span><input type="number" name="security_deposit" min="0" step="0.01"></label>
+        <label class="f c2"><span class="req">Initial lease term (months)</span><input type="number" name="lease_term_months" min="1" max="60" required></label>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" data-title="Applicant Identification">
+      <h2>About you</h2>
+      <p class="lead">Enter your name exactly as it appears on your photo ID.</p>
+      <div class="grid">
+        <label class="f c4"><span class="req">Full legal name</span><input type="text" name="applicant_name" required autocomplete="name"></label>
+        <label class="f c2"><span>Former last name <small>(if any)</small></span><input type="text" name="former_last_name"></label>
+        <label class="f c3"><span class="req">Email</span><input type="email" name="applicant_email" required autocomplete="email"></label>
+        <label class="f c3"><span class="req">Mobile phone</span><input type="tel" name="mobile_phone" required autocomplete="tel"></label>
+        <label class="f c3"><span>Work phone</span><input type="tel" name="work_phone"></label>
+        <label class="f c3"><span>Home phone</span><input type="tel" name="home_phone"></label>
+        <fieldset class="yn c6"><legend>Do you consent to receiving text messages?</legend>
+          <div class="opts"><label><input type="radio" name="text_consent" value="Yes" required> Yes</label><label><input type="radio" name="text_consent" value="No"> No</label></div>
+        </fieldset>
+      </div>
+
+      <h3>Identification</h3>
+      <div class="grid">
+        <label class="f c3"><span class="req">Driver license / state ID number</span><input type="text" name="dl_number" required autocomplete="off"></label>
+        <label class="f c1"><span class="req">Issuing state</span><input type="text" name="dl_state" required maxlength="2" placeholder="TX" style="text-transform:uppercase"></label>
+        <label class="f c2"><span class="req">Date of birth</span><input type="date" name="dob" required></label>
+        <label class="f c2"><span class="req">SSN — last 4 digits only</span><input type="text" name="ssn_last4" required inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" placeholder="1234"></label>
+        <label class="f c1"><span>Height</span><input type="text" name="height" placeholder="5'10&quot;"></label>
+        <label class="f c1"><span>Weight</span><input type="text" name="weight"></label>
+        <label class="f c1"><span>Eye color</span><input type="text" name="eye_color"></label>
+        <label class="f c1"><span>Hair color</span><input type="text" name="hair_color"></label>
+      </div>
+      <div class="note">For your security we only ask for the <strong>last 4 digits</strong> of your Social Security Number online. Never type your full SSN anywhere on this form.</div>
+
+      <h3>Co-applicants</h3>
+      <fieldset class="yn"><legend>Are there co-applicants?</legend>
+        <div class="opts"><label><input type="radio" name="has_coapplicants" value="Yes" required> Yes</label><label><input type="radio" name="has_coapplicants" value="No"> No</label></div>
+      </fieldset>
+      <div data-when="has_coapplicants=Yes">
+        <div class="note warn">Each co-applicant 18 or older must also submit their own application using this same page.</div>
+        <div id="coappRows"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" data-title="Property Condition, Representation & Marketing">
+      <h2>The property &amp; how you found it</h2>
+      <p class="lead">We strongly encourage viewing the property in person before applying. The landlord makes no express or implied warranties about the property's condition.</p>
+      <fieldset class="yn"><legend>Have you viewed the property in person?</legend>
+        <div class="opts"><label><input type="radio" name="viewed_property" value="Has viewed" required> Yes, I have</label><label><input type="radio" name="viewed_property" value="Has not viewed"> Not yet</label></div>
+      </fieldset>
+      <div class="grid" style="margin-top:12px">
+        <label class="f c6"><span>Repairs or treatments you'd ask the landlord to consider if a lease is signed</span><textarea name="requested_repairs"></textarea></label>
+      </div>
+
+      <h3>Representation</h3>
+      <fieldset class="yn"><legend>Are you represented by a REALTOR® or other agent?</legend>
+        <div class="opts"><label><input type="radio" name="has_agent" value="Yes" required> Yes</label><label><input type="radio" name="has_agent" value="No"> No</label></div>
+      </fieldset>
+      <div class="grid" data-when="has_agent=Yes" style="margin-top:12px">
+        <label class="f c3"><span class="req">Agent name</span><input type="text" name="agent_name" required></label>
+        <label class="f c3"><span>Company</span><input type="text" name="agent_company"></label>
+        <label class="f c3"><span>Agent email</span><input type="email" name="agent_email"></label>
+        <label class="f c3"><span>Agent phone</span><input type="tel" name="agent_phone"></label>
+      </div>
+
+      <h3>How did you hear about this property?</h3>
+      <div class="opts">
+        <label><input type="checkbox" name="found_via" value="Sign"> Sign</label>
+        <label><input type="checkbox" name="found_via" value="Internet"> Internet</label>
+        <label><input type="checkbox" name="found_via" value="Other"> Other</label>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <label class="f c6"><span>If other or internet, where?</span><input type="text" name="found_via_detail" placeholder="e.g. Zillow, HAR.com, friend"></label>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" data-title="Housing History">
+      <h2>Rental history</h2>
+      <p class="lead">Your current and previous addresses. Include your landlord or property manager so we can verify.</p>
+      <h3>Current address</h3>
+      <div class="grid">
+        <label class="f c4"><span class="req">Street address</span><input type="text" name="cur_address" required></label>
+        <label class="f c2"><span>Apt. no.</span><input type="text" name="cur_apt"></label>
+        <label class="f c6"><span class="req">City, state, ZIP</span><input type="text" name="cur_city_state_zip" required></label>
+        <label class="f c3"><span>Landlord / property manager name</span><input type="text" name="cur_landlord_name"></label>
+        <label class="f c3"><span>Landlord email</span><input type="email" name="cur_landlord_email"></label>
+        <label class="f c2"><span>Landlord phone</span><input type="tel" name="cur_landlord_phone"></label>
+        <label class="f c2"><span class="req">Move-in date</span><input type="date" name="cur_move_in" required></label>
+        <label class="f c2"><span>Move-out date</span><input type="date" name="cur_move_out"></label>
+        <label class="f c2"><span>Monthly rent ($)</span><input type="number" name="cur_rent" min="0" step="0.01"></label>
+        <label class="f c4"><span>Reason for moving</span><input type="text" name="cur_reason"></label>
+      </div>
+      <h3>Previous address</h3>
+      <div class="grid">
+        <label class="f c4"><span>Street address</span><input type="text" name="prev_address"></label>
+        <label class="f c2"><span>Apt. no.</span><input type="text" name="prev_apt"></label>
+        <label class="f c6"><span>City, state, ZIP</span><input type="text" name="prev_city_state_zip"></label>
+        <label class="f c3"><span>Landlord / property manager name</span><input type="text" name="prev_landlord_name"></label>
+        <label class="f c3"><span>Landlord email</span><input type="email" name="prev_landlord_email"></label>
+        <label class="f c2"><span>Landlord phone</span><input type="tel" name="prev_landlord_phone"></label>
+        <label class="f c2"><span>Move-in date</span><input type="date" name="prev_move_in"></label>
+        <label class="f c2"><span>Move-out date</span><input type="date" name="prev_move_out"></label>
+        <label class="f c2"><span>Monthly rent ($)</span><input type="number" name="prev_rent" min="0" step="0.01"></label>
+        <label class="f c4"><span>Reason for moving</span><input type="text" name="prev_reason"></label>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step" data-title="Employment, Income & Emergency Contact">
+      <h2>Employment &amp; income</h2>
+      <p class="lead">Include a contact who can verify your employment. If you're self-employed, we may ask for prior-year tax returns prepared or attested by a tax professional.</p>
+      <h3>Current employer</h3>
+      <div class="grid">
+        <label class="f c3"><span class="req">Employer</span><input type="text" name="emp_name" required placeholder="Or &quot;Self-employed&quot; / &quot;Retired&quot;"></label>
+        <label class="f c3"><span class="req">Position</span><input type="text" name="emp_position" required></label>
+        <label class="f c6"><span>Employer address <small>(street, city, state, ZIP)</small></span><input type="text" name="emp_address"></label>
+        <label class="f c3"><span>Verification contact</span><input type="text" name="emp_contact"></label>
+        <label class="f c3"><span>Contact phone</span><input type="tel" name="emp_phone"></label>
+        <label class="f c2"><span>Fax</span><input type="tel" name="emp_fax"></label>
+        <label class="f c4"><span>Contact email</span><input type="email" name="emp_email"></label>
+        <label class="f c3"><span class="req">Start date</span><input type="date" name="emp_start" required></label>
+        <label class="f c3"><span class="req">Gross monthly income ($)</span><input type="number" name="emp_income" min="0" step="0.01" required></label>
+      </div>
+      <h3>Previous employer</h3>
+      <div class="grid">
+        <label class="f c3"><span>Employer</span><input type="text" name="pemp_name"></label>
+        <label class="f c3"><span>Position</span><input type="text" name="pemp_position"></label>
+        <label class="f c6"><span>Employer address</span><input type="text" name="pemp_address"></label>
+        <label class="f c3"><span>Verification contact</span><input type="text" name="pemp_contact"></label>
+        <label class="f c3"><span>Contact phone</span><input type="tel" name="pemp_phone"></label>
+        <label class="f c2"><span>Fax</span><input type="tel" name="pemp_fax"></label>
+        <label class="f c4"><span>Contact email</span><input type="email" name="pemp_email"></label>
+        <label class="f c2"><span>Employed from</span><input type="date" name="pemp_from"></label>
+        <label class="f c2"><span>Employed to</span><input type="date" name="pemp_to"></label>
+        <label class="f c2"><span>Gross monthly income ($)</span><input type="number" name="pemp_income" min="0" step="0.01"></label>
+        <label class="f c6"><span>Other income you'd like considered</span><textarea name="other_income" placeholder="Source and monthly amount (e.g. child support, Social Security, second job)"></textarea></label>
+      </div>
+      <h3>Emergency contact <small style="font-weight:400;color:var(--muted)">(not an occupant or co-applicant)</small></h3>
+      <div class="grid">
+        <label class="f c3"><span class="req">Name</span><input type="text" name="ec_name" required></label>
+        <label class="f c3"><span class="req">Relationship</span><input type="text" name="ec_relationship" required></label>
+        <label class="f c6"><span>Address</span><input type="text" name="ec_address"></label>
+        <label class="f c3"><span>City</span><input type="text" name="ec_city"></label>
+        <label class="f c1"><span>State</span><input type="text" name="ec_state" maxlength="2"></label>
+        <label class="f c2"><span>ZIP</span><input type="text" name="ec_zip" inputmode="numeric"></label>
+        <label class="f c3"><span class="req">Phone</span><input type="tel" name="ec_phone" required></label>
+        <label class="f c3"><span>Email</span><input type="email" name="ec_email"></label>
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="step" data-title="Occupants, Vehicles & Animals">
+      <h2>Occupants, vehicles &amp; pets</h2>
+      <p class="lead">List everyone else who will live in the home (who isn't a co-applicant), every vehicle that will be parked there, and any animals.</p>
+      <h3>Other occupants</h3>
+      <div id="occRows"></div>
+      <h3>Vehicles</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:0">Cars, trucks, boats, trailers, motorcycles, etc. HOA or city rules may restrict some vehicle types.</p>
+      <div id="vehRows"></div>
+      <h3>Animals</h3>
+      <fieldset class="yn"><legend>Will any animals (dogs, cats, birds, reptiles, fish, etc.) be kept on the property?</legend>
+        <div class="opts"><label><input type="radio" name="has_animals" value="Yes" required> Yes</label><label><input type="radio" name="has_animals" value="No"> No</label></div>
+      </fieldset>
+      <div data-when="has_animals=Yes" style="margin-top:12px">
+        <div id="petRows"></div>
+        <div class="note">If any animal is an assistance animal, please upload supporting documentation with your reasonable-accommodation request in the Documents step.</div>
+      </div>
+    </section>
+
+    <!-- STEP 7 -->
+    <section class="step" data-title="Additional Information">
+      <h2>Background questions</h2>
+      <p class="lead">Please answer every question honestly. A "yes" doesn't automatically disqualify you — explain in the comments box.</p>
+      <div id="ynQuestions"></div>
+      <div class="grid" style="margin-top:14px">
+        <label class="f c6"><span>Additional comments <small>(location, year and type for any conviction; details on any credit issues; anything else you want considered)</small></span><textarea name="additional_comments" rows="4"></textarea></label>
+      </div>
+    </section>
+
+    <!-- STEP 8 -->
+    <section class="step" data-title="Supporting Documents">
+      <h2>Upload your documents</h2>
+      <p class="lead">Upload clear photos or PDFs to our secure Dropbox folder. You don't need a Dropbox account, and you can't see anyone else's files.</p>
+      <ul class="checklist">
+        <li><strong>Driver license or state photo ID</strong> — front and back</li>
+        <li><strong>Last 2 pay stubs</strong> <em>— or offer letter if starting a new job</em></li>
+        <li><strong>Last 2 months of bank statements</strong> <em>— all pages; you may black out account numbers</em></li>
+        <li><strong>Last 12 months of rent payment history</strong> <em>— ledger from your landlord or portal, or bank/Zelle records</em></li>
+        <li><strong>If self-employed:</strong> last 2 years of tax returns <em>— plus recent 1099s or a profit &amp; loss statement</em></li>
+        <li><strong>If you have pets:</strong> vaccination records <em>— and assistance-animal documentation, if applicable</em></li>
+      </ul>
+      <div class="note warn"><strong>Name your files with your last name</strong> (e.g. <em>Smith_Paystub_Nov.pdf</em>) and enter the same name and email you used on this application when Dropbox asks.</div>
+      <div class="upload-box" id="uploadBox">
+        <a class="btn btn-gold" id="dropboxBtn" href="#" target="_blank" rel="noopener">Upload Documents to Dropbox ↗</a>
+        <div style="font-size:.85rem;color:var(--muted);margin-top:10px" id="dropboxNote">Opens in a new tab — come back here when you're done to finish and sign.</div>
+      </div>
+      <fieldset class="yn"><legend>Document status</legend>
+        <div class="opts" style="flex-direction:column;gap:8px">
+          <label><input type="radio" name="documents_status" value="Uploaded all documents" required> I've uploaded all my documents</label>
+          <label><input type="radio" name="documents_status" value="Will upload within 24 hours"> I'll upload the rest within 24 hours</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- STEP 9 -->
+    <section class="step" data-title="Authorization & Signature">
+      <h2>Review, authorize &amp; sign</h2>
+      <p class="lead">Please read carefully. Your typed name below is your legal electronic signature.</p>
+
+      <details class="review" id="reviewBox"><summary>Review your answers</summary><pre id="reviewText"></pre></details>
+
+      <div class="legal">
+        <p><strong>Authorization.</strong> I authorize the landlord and the landlord's authorized agent, at any time before, during, or after any tenancy, to: (1) obtain a copy of my credit report; (2) obtain a criminal background check on me and any occupant; and (3) verify my rental history, employment history, and any other information in this application with people who have knowledge of it.</p>
+        <p><strong>Property remains on the market.</strong> Unless the landlord and I sign a separate written agreement saying otherwise, the property stays on the market until a lease is signed by all parties, and the landlord may keep showing it and accept another applicant.</p>
+        <p><strong>Privacy policy.</strong> The landlord's agent or property manager keeps a privacy policy, available on request.</p>
+        <p><strong>Fees.</strong> <span id="feeText"></span></p>
+        <p><strong>Texas Property Code notice.</strong> Texas Property Code Chapter 5, Subchapter H may prohibit certain buyers and renters from purchasing real property or entering into leases of one year or more. If you believe these restrictions may apply to you, consult an attorney before going further.</p>
+        <p><strong>Acknowledgement &amp; representation.</strong> By signing, I confirm that:</p>
+        <ol>
+          <li>I have had the opportunity to review the landlord's tenant selection criteria (available on request), which may consider criminal history, credit history, current income, and rental history.</li>
+          <li>Inaccurate or incomplete information is grounds to reject this application, to forfeit any application fee, and may be grounds to declare me in breach of any lease I sign.</li>
+          <li>The statements in this application are true and complete.</li>
+          <li>I am responsible for any costs associated with obtaining information.</li>
+        </ol>
+        <p><strong>Authorization to release information.</strong> I give permission to: (1) my current and former employers to release my employment and income history; (2) my current and former landlords to release my rental history; (3) my current and former mortgage lenders to release my mortgage payment history; (4) my bank, savings and loan, or credit union to verify funds on deposit; and (5) the landlord's representative named below to obtain my consumer (credit) report from any consumer reporting agency and background information about me. These releases are to: <span id="brokerText"></span>.</p>
+        <p style="margin:0;color:var(--muted)">Each occupant and co-applicant 18 years or older must submit a separate application. You'll also receive the official Texas REALTORS® Residential Lease Application (TXR-2003), pre-filled with these answers, by email for your e-signature.</p>
+      </div>
+
+      <h3>Application deposit</h3>
+      <fieldset class="yn"><legend>Will you submit an application deposit, to be applied to the security deposit if a lease is signed or returned if not?</legend>
+        <div class="opts"><label><input type="radio" name="app_deposit" value="Submits" required> Yes</label><label><input type="radio" name="app_deposit" value="Will not submit"> No</label></div>
+      </fieldset>
+      <div class="grid" data-when="app_deposit=Submits" style="margin-top:10px">
+        <label class="f c2"><span>Deposit amount ($)</span><input type="number" name="app_deposit_amount" min="0" step="0.01"></label>
+      </div>
+
+      <h3>Electronic signature</h3>
+      <div class="sigbox">
+        <label class="f"><span class="req">Type your full legal name to sign</span><input type="text" name="signature_name" id="sigName" required autocomplete="off"></label>
+        <div class="sig-preview" id="sigPreview" aria-hidden="true"></div>
+        <div style="font-size:.82rem;color:var(--muted)">Signed: <span id="sigDate"></span></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.9rem;cursor:pointer">
+          <input type="checkbox" name="esign_consent" value="Yes" required style="margin-top:2px;flex-shrink:0">
+          <span>I agree that typing my name above is my legal electronic signature, with the same effect as a handwritten signature under the Texas Uniform Electronic Transactions Act and the federal ESIGN Act, and that I have read and agree to everything in this section.</span>
+        </label>
+      </div>
+      <div class="err" id="sigErr">The signature must match the full legal name you entered on the "About you" step.</div>
+      <div class="err" id="submitErr"></div>
+    </section>
+
+    <div class="nav" id="navBar">
+      <button type="button" class="btn btn-ghost" id="backBtn">&larr; Back</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">Continue &rarr;</button>
+      <button type="submit" class="btn btn-gold" id="submitBtn" style="display:none">Sign &amp; Submit Application</button>
+    </div>
+  </form>
+
+  <div class="done" id="doneBox">
+    <div class="check">✓</div>
+    <h2 style="color:var(--navy);margin:0 0 6px">Application submitted</h2>
+    <p style="color:var(--muted);margin:0">Thank you — we've received your signed application.</p>
+    <ol>
+      <li id="doneDocs"><strong>Documents:</strong> if you haven't already, <a id="doneDropbox" href="#" target="_blank" rel="noopener">upload your documents to Dropbox</a>.</li>
+      <li><strong>Check your email:</strong> you'll receive the official TXR-2003 Residential Lease Application, pre-filled with your answers, from KG Realty via Authentisign. Review it and sign.</li>
+      <li><strong>Co-applicants:</strong> anyone 18+ who will live in the home needs to submit their own application on this page.</li>
+    </ol>
+    <button type="button" class="btn btn-ghost" id="printBtn">Save a copy of my answers</button>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:18px">Questions? Call or text <a href="tel:4693388141">(469) 338-8141</a> or email <a href="mailto:kgrealtytx@gmail.com">kgrealtytx@gmail.com</a>.</p>
+  </div>
+
+</div>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>&copy; <span id="year"></span> KG Realty / REB365 · Equal Housing Opportunity</div>
+    <div><a href="property-management.html">Property Management</a> · <a href="tel:4693388141">(469) 338-8141</a></div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   SETUP — edit these values, then upload this file to your website.
+   ===================================================================== */
+const CONFIG = {
+  // Web3Forms (free plan, account kgrealtytx@gmail.com, form "KG Realty Lease
+  // Application"). Public key — safe to keep in this file. Every submitted
+  // application is emailed to kgrealtytx@gmail.com.
+  WEB3FORMS_ACCESS_KEY: "3f2aa24b-9f34-4cd1-88c4-c1e69a42e276",
+
+  // Dropbox file request on the kgrealtytx@gmail.com Dropbox account →
+  // uploads land in /File requests/KG Realty - Rental Application Documents
+  DROPBOX_FILE_REQUEST_URL: "https://www.dropbox.com/request/x89g4vegxexf59hs3x1q",
+
+  NOTIFY_EMAIL: "kgrealtytx@gmail.com",
+
+  // Application fee shown in the authorization section. Leave "" if none.
+  APPLICATION_FEE: "",
+  FEE_PAYABLE_TO: "REB365",
+
+  // Landlord / broker named in the authorization to release information.
+  BROKER_NAME: "Kerem Gorgulu, REB365",
+  BROKER_ADDRESS: "860 F Avenue, Ste 100, Plano, TX 75074",
+  BROKER_PHONE: "(469) 338-8141",
+};
+/* ===================================================================== */
+
+const isSet = v => v && !/^YOUR_/.test(v);
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- admin banner (only shows while setup is incomplete) ---------- */
+(function(){
+  const missing = [];
+  if (!isSet(CONFIG.WEB3FORMS_ACCESS_KEY)) missing.push('<code>WEB3FORMS_ACCESS_KEY</code> (submissions fall back to the applicant\'s own email app until set)');
+  if (!isSet(CONFIG.DROPBOX_FILE_REQUEST_URL)) missing.push('<code>DROPBOX_FILE_REQUEST_URL</code> (the upload button falls back to email until set)');
+  if (missing.length){
+    const b = $('#adminBox');
+    b.innerHTML = '<strong>Setup needed — this box disappears automatically once done.</strong> Edit the CONFIG block near the bottom of this file and set: ' + missing.join('; ') + '.';
+    b.style.display = 'block';
+  }
+})();
+
+/* ---------- repeating rows ---------- */
+function rowCard(title, fields){
+  const d = document.createElement('div');
+  d.className = 'rowcard';
+  d.innerHTML = '<div class="rt">'+title+'</div><div class="grid">' + fields.map(f => {
+    if (f.yn) return '<label class="f c1"><span>'+f.label+'</span><select name="'+f.name+'" data-label="'+title+' – '+f.label+'"><option value=""></option><option>Y</option><option>N</option></select></label>';
+    return '<label class="f '+(f.c||'c2')+'"><span>'+f.label+'</span><input type="'+(f.type||'text')+'" name="'+f.name+'" data-label="'+title+' – '+f.label+'"'+(f.ph?' placeholder="'+f.ph+'"':'')+'></label>';
+  }).join('') + '</div>';
+  return d;
+}
+for (let i=1;i<=3;i++) $('#coappRows').appendChild(rowCard('Co-applicant '+i,[
+  {name:'coapp'+i+'_name',label:'Name',c:'c2'},{name:'coapp'+i+'_relationship',label:'Relationship',c:'c2'},{name:'coapp'+i+'_email',label:'Email',type:'email',c:'c2'}]));
+for (let i=1;i<=4;i++) $('#occRows').appendChild(rowCard('Occupant '+i,[
+  {name:'occ'+i+'_name',label:'Name',c:'c3'},{name:'occ'+i+'_relationship',label:'Relationship',c:'c2'},{name:'occ'+i+'_dob',label:'Date of birth',type:'date',c:'c1'}]));
+for (let i=1;i<=4;i++) $('#vehRows').appendChild(rowCard('Vehicle '+i,[
+  {name:'veh'+i+'_type',label:'Type',c:'c1',ph:'Car'},{name:'veh'+i+'_year',label:'Year',c:'c1'},{name:'veh'+i+'_make',label:'Make',c:'c1'},
+  {name:'veh'+i+'_model',label:'Model',c:'c1'},{name:'veh'+i+'_plate',label:'Plate / state',c:'c1'},{name:'veh'+i+'_payment',label:'Mo. payment',c:'c1'}]));
+for (let i=1;i<=4;i++) $('#petRows').appendChild(rowCard('Animal '+i,[
+  {name:'pet'+i+'_type',label:'Type & breed',c:'c2'},{name:'pet'+i+'_name',label:'Name',c:'c1'},{name:'pet'+i+'_color',label:'Color',c:'c1'},
+  {name:'pet'+i+'_weight',label:'Weight',c:'c1'},{name:'pet'+i+'_age',label:'Age (yrs)',c:'c1'},{name:'pet'+i+'_gender',label:'Gender',c:'c2'},
+  {name:'pet'+i+'_neutered',label:'Neutered?',yn:1},{name:'pet'+i+'_bite',label:'Bite history?',yn:1},
+  {name:'pet'+i+'_rabies',label:'Rabies shots current?',yn:1},{name:'pet'+i+'_assist',label:'Assistance animal?',yn:1}]));
+// first animal's type is required when animals = yes
+$('[name=pet1_type]').required = true;
+$('[name=pet1_type]').closest('label').querySelector('span').classList.add('req');
+
+/* ---------- yes/no background questions ---------- */
+const YN = [
+  ['q_waterbed','Will any waterbeds or water-filled furniture be on the property?'],
+  ['q_smoke','Does anyone who will occupy the property smoke or vape?'],
+  ['q_renters_ins','Will you maintain renter\'s insurance?'],
+  ['q_military','Are you or your spouse (even if separated) in the military?'],
+  ['q_military_orders','If yes, is the military person serving under orders limiting their stay to one year or less?','q_military=Yes'],
+  ['q_evicted','Have you ever been evicted?'],
+  ['q_asked_move','Have you ever been asked to move out by a landlord?'],
+  ['q_breached','Have you ever breached a lease or rental agreement?'],
+  ['q_bankruptcy','Have you ever filed for bankruptcy?'],
+  ['q_foreclosure','Have you ever lost property in a foreclosure?'],
+  ['q_convicted','Have you ever been convicted of a crime? (If yes, give location, year and type in the comments.)'],
+  ['q_sex_offender','Is any occupant a registered sex offender? (If yes, give location, year and type in the comments.)'],
+  ['q_credit','Have you had any credit problems, slow-pays or delinquencies? (If yes, explain in the comments.)'],
+  ['q_additional','Is there additional information you want considered?'],
+];
+$('#ynQuestions').innerHTML = YN.map(([n,q,when]) =>
+  '<fieldset class="yn qrow"'+(when?' data-when="'+when+'"':'')+'><legend class="q" style="font-weight:400;font-size:.93rem;margin:0">'+q+'</legend>'+
+  '<div class="opts"><label><input type="radio" name="'+n+'" value="Yes" required> Yes</label><label><input type="radio" name="'+n+'" value="No"> No</label></div></fieldset>'
+).join('');
+
+/* ---------- conditional sections ---------- */
+function refreshConditions(){
+  $$('[data-when]').forEach(el => {
+    const [name,val] = el.dataset.when.split('=');
+    const picked = document.querySelector('input[name="'+name+'"]:checked');
+    const show = picked && picked.value === val;
+    el.style.display = show ? '' : 'none';
+    el.querySelectorAll('input,select,textarea').forEach(i => i.disabled = !show);
+  });
+}
+document.addEventListener('change', e => { if (e.target.type === 'radio') refreshConditions(); });
+refreshConditions();
+
+/* ---------- static text from CONFIG ---------- */
+$('#feeText').textContent = CONFIG.APPLICATION_FEE
+  ? 'You submit a non-refundable fee of $' + CONFIG.APPLICATION_FEE + ' to ' + CONFIG.FEE_PAYABLE_TO + ' for processing and reviewing this application.'
+  : 'Any non-refundable application processing fee, and who it is paid to, will be confirmed with you by your KG Realty agent.';
+$('#brokerText').textContent = CONFIG.BROKER_NAME + ', ' + CONFIG.BROKER_ADDRESS + ', ' + CONFIG.BROKER_PHONE + ', ' + CONFIG.NOTIFY_EMAIL;
+
+const dropboxUrl = isSet(CONFIG.DROPBOX_FILE_REQUEST_URL) ? CONFIG.DROPBOX_FILE_REQUEST_URL
+  : 'mailto:' + CONFIG.NOTIFY_EMAIL + '?subject=' + encodeURIComponent('Rental application documents');
+$('#dropboxBtn').href = dropboxUrl;
+$('#doneDropbox').href = dropboxUrl;
+if (!isSet(CONFIG.DROPBOX_FILE_REQUEST_URL)) {
+  $('#dropboxBtn').textContent = 'Email Your Documents ↗';
+  $('#dropboxNote').textContent = 'Attach your documents to an email to ' + CONFIG.NOTIFY_EMAIL + ', then come back here to finish and sign.';
+}
+
+/* ---------- signature preview ---------- */
+const sigDate = new Date();
+$('#sigDate').textContent = sigDate.toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'});
+$('#sigName').addEventListener('input', e => $('#sigPreview').textContent = e.target.value);
+
+/* ---------- wizard ---------- */
+const steps = $$('.step');
+let cur = 0;
+function render(){
+  steps.forEach((s,i) => s.classList.toggle('active', i === cur));
+  $('#progress').innerHTML = steps.map((_,i) => '<span class="'+(i<cur?'done':i===cur?'current':'')+'"></span>').join('');
+  $('#stepMeta').textContent = 'Step ' + (cur+1) + ' of ' + steps.length + ' · ' + steps[cur].dataset.title;
+  $('#backBtn').style.visibility = cur === 0 ? 'hidden' : 'visible';
+  const last = cur === steps.length - 1;
+  $('#nextBtn').style.display = last ? 'none' : '';
+  $('#submitBtn').style.display = last ? '' : 'none';
+  if (last) $('#reviewText').textContent = buildSummary();
+  window.scrollTo({top: $('.card').offsetTop - 20, behavior:'smooth'});
+}
+function validStep(i){
+  const fields = Array.from(steps[i].querySelectorAll('input,select,textarea')).filter(f => !f.disabled);
+  for (const f of fields){
+    if (!f.checkValidity()){ f.reportValidity(); f.focus(); return false; }
+  }
+  return true;
+}
+$('#nextBtn').addEventListener('click', () => { if (validStep(cur)) { cur++; render(); } });
+$('#backBtn').addEventListener('click', () => { if (cur > 0) { cur--; render(); } });
+
+/* ---------- summary (ordered like the TXR-2003 for quick zipForm entry) ---------- */
+function labelFor(el){
+  if (el.dataset.label) return el.dataset.label;
+  if (el.type === 'radio' || el.type === 'checkbox'){
+    const fs = el.closest('fieldset');
+    if (fs && fs.querySelector('legend')) return fs.querySelector('legend').textContent.trim();
+    if (el.name === 'found_via') return 'Made aware of property via';
+  }
+  const l = el.closest('label');
+  const s = l && l.querySelector('span');
+  return s ? s.textContent.trim() : el.name;
+}
+function buildSummary(){
+  const out = [];
+  steps.forEach(step => {
+    const lines = [];
+    const seen = new Set();
+    step.querySelectorAll('[name]').forEach(el => {
+      if (el.disabled || seen.has(el.name) || el.name === 'botcheck') return;
+      let v = '';
+      if (el.type === 'radio'){
+        seen.add(el.name);
+        const c = step.querySelector('input[name="'+el.name+'"]:checked'); v = c ? c.value : '';
+      } else if (el.type === 'checkbox'){
+        seen.add(el.name);
+        const all = Array.from(step.querySelectorAll('input[name="'+el.name+'"]'));
+        v = all.length > 1 ? all.filter(x=>x.checked).map(x=>x.value).join(', ') : (el.checked ? 'Yes' : '');
+      } else { v = (el.value || '').trim(); }
+      if (v) lines.push(labelFor(el) + ': ' + v);
+    });
+    if (lines.length) out.push('== ' + step.dataset.title.toUpperCase() + ' ==\n' + lines.join('\n'));
+  });
+  return out.join('\n\n');
+}
+
+/* ---------- submit ---------- */
+function showErr(msg){ const e = $('#submitErr'); e.innerHTML = msg; e.style.display = 'block'; }
+$('#appForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  $('#sigErr').style.display = 'none'; $('#submitErr').style.display = 'none';
+  if (!validStep(cur)) return;
+  const norm = s => s.trim().toLowerCase().replace(/\s+/g,' ');
+  if (norm($('#sigName').value) !== norm($('[name=applicant_name]').value)) {
+    $('#sigErr').style.display = 'block'; $('#sigName').focus(); return;
+  }
+  if ($('[name=botcheck]').checked) return;
+
+  const name = $('[name=applicant_name]').value.trim();
+  const email = $('[name=applicant_email]').value.trim();
+  const prop = $('[name=property_address]').value.trim();
+  const signedAt = new Date();
+  const summary = buildSummary() +
+    '\n\n== E-SIGNATURE RECORD ==\nSigned by: ' + $('#sigName').value.trim() +
+    '\nSigned at: ' + signedAt.toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'long',timeStyle:'long'}) + ' (' + signedAt.toISOString() + ')' +
+    '\nE-sign consent: Yes\nBrowser: ' + navigator.userAgent;
+  window.__lastSummary = summary;
+
+  const subject = 'Lease Application — ' + name + ' — ' + prop;
+
+  if (!isSet(CONFIG.WEB3FORMS_ACCESS_KEY)) {
+    // Fallback until the free key is added: open the applicant's email app with the application filled in.
+    location.href = 'mailto:' + CONFIG.NOTIFY_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary);
+    finish(); return;
+  }
+
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'Submitting…';
+  try {
+    const fd = new FormData();
+    fd.append('access_key', CONFIG.WEB3FORMS_ACCESS_KEY);
+    fd.append('subject', subject);
+    fd.append('from_name', 'KG Realty Website — Tenant Portal');
+    fd.append('replyto', email);
+    fd.append('Applicant', name);
+    fd.append('Applicant email', email);
+    fd.append('Mobile', $('[name=mobile_phone]').value.trim());
+    fd.append('Property', prop);
+    fd.append('Documents', (document.querySelector('[name=documents_status]:checked')||{}).value || '');
+    fd.append('Full application (TXR-2003 order)', summary);
+    const res = await fetch('https://api.web3forms.com/submit', { method:'POST', body: fd });
+    const data = await res.json().catch(() => ({}));
+    if (data.success) { finish(); }
+    else { throw new Error((data.body && data.body.message) || data.message || 'Submission failed'); }
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Sign & Submit Application';
+    showErr('We couldn\'t submit your application (' + String(err.message || err) + '). Please try again, or <a href="mailto:' + CONFIG.NOTIFY_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary.slice(0,1800)) + '">email it to us instead</a>, or call (469) 338-8141.');
+  }
+});
+
+function finish(){
+  $('#appForm').style.display = 'none';
+  $('#doneBox').style.display = 'block';
+  if ((document.querySelector('[name=documents_status]:checked')||{}).value === 'Uploaded all documents')
+    $('#doneDocs').innerHTML = '<strong>Documents:</strong> received — thank you. You can <a href="'+dropboxUrl+'" target="_blank" rel="noopener">upload more</a> any time.';
+  window.scrollTo({top: $('.card').offsetTop - 20, behavior:'smooth'});
+}
+
+$('#printBtn').addEventListener('click', () => {
+  const w = window.open('', '_blank');
+  if (!w) return;
+  const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  w.document.write('<title>My Lease Application</title><body style="font-family:Arial,sans-serif;padding:24px"><h2>Residential Lease Application — KG Realty / REB365</h2><pre style="white-space:pre-wrap;font-family:inherit;font-size:13px">' + esc(window.__lastSummary || '') + '</pre></body>');
+  w.document.close(); w.focus(); w.print();
+});
+
+render();
+</script>
+</body>
+</html>
