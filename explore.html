@@ -209,10 +209,12 @@ const rad=h=>Math.max(...h.nearby.map(n=>miles([h.lat,h.lng],[n[2],n[3]])),1)>4?
 /* Light up the home only when a mapped building really contains the listing point. */
 function light(){
   const h=S.home; if(!h||!ready||h.facts.type==='Land'||map.getZoom()<15)return;
-  const f=map.queryRenderedFeatures(map.project([h.lng,h.lat]),{layers:['b3d']}).find(f=>{
-    const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
-    return polys.some(([o])=>{let c=false;for(let i=0,j=o.length-1;i<o.length;j=i++)if((o[i][1]>h.lat)!==(o[j][1]>h.lat)&&h.lng<(o[j][0]-o[i][0])*(h.lat-o[i][1])/(o[j][1]-o[i][1])+o[i][0])c=!c;return c})});
-  if(f){lit=true;map.getSource('lit').setData(fc([{type:'Feature',geometry:f.geometry,properties:{h:f.properties.render_height||5}}]))}
+  const inside=o=>{let c=false;for(let i=0,j=o.length-1;i<o.length;j=i++)if((o[i][1]>h.lat)!==(o[j][1]>h.lat)&&h.lng<(o[j][0]-o[i][0])*(h.lat-o[i][1])/(o[j][1]-o[i][1])+o[i][0])c=!c;return c};
+  /* Map tiles merge many houses into one shape, so keep only the single outline that holds the point. */
+  for(const f of map.querySourceFeatures('omt',{sourceLayer:'building'})){
+    const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[], one=polys.find(p=>inside(p[0]));
+    if(one){lit=true;map.getSource('lit').setData(fc([feat('Polygon',one,{h:f.properties.render_height||5})]));return}
+  }
 }
 function go(o){stop();CALM?map.jumpTo(o):map.flyTo({speed:1.1,curve:1.5,maxDuration:4500,...o})}
 function overview(){
