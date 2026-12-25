@@ -50,10 +50,16 @@
     function card(item) {
       var meta = (item.meta || []).map(function (m) { return '<span>' + m + '</span>'; }).join('');
       var img = item.img || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80';
-      return '<article class="listing-card"><div class="listing-photo"><img src="' + img + '" alt="' + item.addr + ', ' + item.city + '" loading="lazy"><span class="listing-tag">' + item.tag + '</span></div><div class="listing-body"><div class="listing-price">' + item.price + '</div><div class="listing-addr">' + item.addr + '<br>' + item.city + '</div><div class="listing-meta">' + meta + '</div><a href="' + item.href + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:11px 16px;font-size:11px">View listing</a></div></article>';
+      return '<article class="listing-card"><div class="listing-photo"><img src="' + img + '" alt="' + item.addr + ', ' + item.city + '" loading="lazy"><span class="listing-tag">' + item.tag + '</span></div><div class="listing-body"><div class="listing-price">' + item.price + '</div><div class="listing-addr">' + item.addr + '<br>' + item.city + '</div><div class="listing-meta">' + meta + '</div><div style="display:flex;flex-wrap:wrap;gap:10px">' + (item.nearby ? '<a href="explore.html?home=' + encodeURIComponent(item.id) + '" class="btn btn-solid" style="padding:11px 16px;font-size:11px">Explore in 3D</a>' : '') + '<a href="' + item.href + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:11px 16px;font-size:11px">View listing</a></div></div></article>';
     }
+    // Interactive 3D map section (explore.html) shown just above Active Listings
+    var EXPLORE = '<section id="explore" style="background:var(--black);padding-bottom:0"><div class="wrap"><div class="section-head"><h2>Explore Homes in 3D</h2><p>Tap a price to fly to the home, then look around the block and see what is nearby.</p></div></div>' +
+      '<iframe src="explore.html?embed=1" title="Interactive 3D map of current listings" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:min(680px,80vh);border:0;border-top:1px solid var(--line);background:#14130f"></iframe>' +
+      '<div style="text-align:center;padding:28px 22px 60px"><a href="explore.html" class="btn btn-outline">Open full map</a></div></section>';
     function applyListings(html, data) {
       if (!data || !data.items || !data.items.length) return html;
+      html = html.replace('<section class="listings" id="listings">', EXPLORE + '<section class="listings" id="listings">');
+      html = html.replace(/<a href="#listings">Listings<\/a>/g, '<a href="#listings">Listings</a><a href="explore.html">3D Map</a>');
       var grid = data.items.map(card).join('');
       var head = '<div class="section-head"><h2>Active Listings</h2><p>' + data.sale + ' home' + (data.sale === 1 ? '' : 's') + ' for sale · ' + data.rent + ' home' + (data.rent === 1 ? '' : 's') + ' for rent — current inventory verified by Mark Kerem Gorgulu.</p></div><div class="listing-grid">' + grid + '</div>';
       html = html.replace(/<div class="section-head"><h2>Active Listings<\/h2>[\s\S]*?<div class="listing-grid">[\s\S]*?<\/div>\s*<div class="listings-foot">/, head + '<div class="listings-foot">');
@@ -61,8 +67,8 @@
       return html;
     }
     Promise.all([
-      fetch('index.html.restored?v=listings4', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('restore'); return r.text(); }),
-      fetch('listings-data.json?v=listings4', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch('index.html.restored?v=listings5', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('restore'); return r.text(); }),
+      fetch('listings-data.json?v=listings5', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (results) {
       var html = rename(results[0]);
       // Ensure social preview meta is present even if restored file is cached
